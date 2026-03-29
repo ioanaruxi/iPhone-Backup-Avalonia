@@ -1,0 +1,337 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:MyBackupApp.ViewModels"
+             xmlns:models="clr-namespace:MyBackupApp.Models"
+             xmlns:conv="using:MyBackupApp.Converters"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="MyBackupApp.Views.MainView"
+             x:DataType="vm:MainViewModel">
+
+	<UserControl.Resources>
+		<conv:BoolToVisibleConverter x:Key="MyVisibleConverter"/>
+		<conv:StatusToColorConverter x:Key="MyColorConverter"/>
+
+		<Color x:Key="PrimaryColor">#0d6efd</Color>
+		<Color x:Key="DarkBackground">#1a1d21</Color>
+		<Color x:Key="CardBackground">#2d3035</Color>
+		<Color x:Key="BorderColor">#495057</Color>
+
+		<SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+		<SolidColorBrush x:Key="DarkBackgroundBrush" Color="{StaticResource DarkBackground}"/>
+		<SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackground}"/>
+		<SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+		<SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFFFFF"/>
+		<SolidColorBrush x:Key="TextSecondaryBrush" Color="#adb5bd"/>
+	</UserControl.Resources>
+
+	<UserControl.Styles>
+		<Style Selector="Button.Primary">
+			<Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="Padding" Value="15"/>
+			<Setter Property="CornerRadius" Value="8"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+		<Style Selector="Button.Primary:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#0b5ed7"/>
+		</Style>
+		<Style Selector="Button.Primary:disabled /template/ ContentPresenter">
+			<Setter Property="Background" Value="#0d6efd"/>
+			<Setter Property="Opacity" Value="0.5"/>
+			<Setter Property="Cursor" Value="Arrow"/>
+		</Style>
+
+		<Style Selector="Button.Secondary">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+			<Setter Property="CornerRadius" Value="6"/>
+			<Setter Property="Padding" Value="10,6"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+		<Style Selector="Button.Secondary:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#3a3f46"/>
+		</Style>
+
+		<Style Selector="TextBox.Modern">
+			<Setter Property="Background" Value="#3a3f46"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+			<Setter Property="CornerRadius" Value="6"/>
+			<Setter Property="Padding" Value="10,8"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+		</Style>
+
+		<Style Selector="Border.Card">
+			<Setter Property="Background" Value="{StaticResource CardBackgroundBrush}"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Padding" Value="20"/>
+			<Setter Property="BoxShadow" Value="0 4 10 0 #20000000"/>
+			<Setter Property="Margin" Value="0,0,0,20"/>
+		</Style>
+
+		<Style Selector="GridSplitter">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Width" Value="5"/>
+		</Style>
+		<Style Selector="GridSplitter:pointerover">
+			<Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Grid Background="{StaticResource DarkBackgroundBrush}"
+          RowDefinitions="Auto, *"
+          DragDrop.AllowDrop="True"
+          DragDrop.DragOver="OnDragOver"
+          DragDrop.Drop="OnDrop">
+
+		<Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Height="70" Padding="25,0" BoxShadow="0 2 10 0 #30000000" ZIndex="10">
+			<Grid ColumnDefinitions="Auto, *, Auto">
+				<StackPanel Orientation="Horizontal" Spacing="15" VerticalAlignment="Center">
+					<Border Background="White" CornerRadius="8" Padding="5">
+						<TextBlock Text="📱" FontSize="24"/>
+					</Border>
+					<StackPanel VerticalAlignment="Center">
+						<TextBlock Text="iPhone Backup Pro" FontSize="20" FontWeight="Bold" Foreground="White"/>
+						<TextBlock Text="v2.0 Smart Edition" FontSize="11" Opacity="0.8" Foreground="White"/>
+					</StackPanel>
+				</StackPanel>
+
+				<Border Grid.Column="1" Background="#20FFFFFF" CornerRadius="20" Padding="20,5" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0">
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<TextBlock Text="📍" Foreground="#e9ecef"/>
+						<TextBlock Text="{Binding StatusMessage}" Foreground="White" FontWeight="Medium" TextTrimming="CharacterEllipsis" MaxWidth="500">
+							<ToolTip.Tip>
+								<TextBlock Text="{Binding StatusMessage}"/>
+							</ToolTip.Tip>
+						</TextBlock>
+					</StackPanel>
+				</Border>
+
+				<StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+					<TextBlock Text="{Binding SelectedFileCount}" FontWeight="Bold" Foreground="White" FontSize="20"/>
+					<TextBlock Text="fișiere selectate" Foreground="#e9ecef" VerticalAlignment="Bottom" Margin="0,0,0,4"/>
+				</StackPanel>
+			</Grid>
+		</Border>
+
+		<Grid Grid.Row="1" ColumnDefinitions="*, 5, 400" Margin="25">
+
+			<Grid Grid.Column="0" RowDefinitions="Auto, *" MinWidth="450">
+
+				<Border Grid.Row="0" Classes="Card">
+					<StackPanel Spacing="15">
+
+						<StackPanel Spacing="5">
+							<TextBlock Text="⚙️ Configurare Sursă &amp; Destinație" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+							<CheckBox IsChecked="{Binding OrganizeByDate}"
+                                      Content="📂 Smart Sort (Organizează în foldere An/Lună)"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Cursor="Hand" Margin="0,5,0,0"/>
+						</StackPanel>
+
+						<Separator Background="{StaticResource BorderBrush}" Height="1"/>
+
+						<Grid RowDefinitions="Auto, Auto" ColumnDefinitions="60, *, 50">
+							<TextBlock Grid.Row="0" Grid.Column="0" Text="Sursă" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}"/>
+							<TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SourcePath}" Classes="Modern" IsReadOnly="True" Margin="0,0,10,15" TabIndex="1">
+								<ToolTip.Tip>
+									<TextBlock Text="{Binding SourcePath}"/>
+								</ToolTip.Tip>
+							</TextBox>
+							<Button Grid.Row="0" Grid.Column="2" Content="..." Click="BrowseSource_Click" Classes="Secondary" HorizontalAlignment="Stretch" Margin="0,0,0,15" TabIndex="2"/>
+
+							<TextBlock Grid.Row="1" Grid.Column="0" Text="Dest." VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}"/>
+							<TextBox Grid.Row="1" Grid.Column="1" Text="{Binding DestinationPath}" Classes="Modern" Watermark="Folderul unde salvăm pozele..." TabIndex="3">
+								<ToolTip.Tip>
+									<TextBlock Text="{Binding DestinationPath}"/>
+								</ToolTip.Tip>
+							</TextBox>
+							<Button Grid.Row="1" Grid.Column="2" Content="..." Click="BrowseDest_Click" Classes="Secondary" HorizontalAlignment="Stretch" TabIndex="4"/>
+						</Grid>
+					</StackPanel>
+				</Border>
+
+				<Border Grid.Row="1" Classes="Card" Padding="0" Margin="0">
+					<Grid ColumnDefinitions="250, *" Margin="0,15,0,0">
+
+						<Border Grid.Column="0" Background="#1C1C1E" CornerRadius="10" Padding="10" Margin="0,0,10,0" BorderBrush="#3A3A3C" BorderThickness="1">
+							<Grid RowDefinitions="Auto, *, Auto">
+
+								<Button Grid.Row="0" Content="1. 🔍 Găsește Foldere"
+                                        Command="{Binding ScanFoldersCommand}"
+                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                        Background="#333333" Foreground="White" CornerRadius="5" Margin="0,0,0,10"/>
+
+								<ListBox Grid.Row="1" ItemsSource="{Binding Folders}" Background="Transparent" BorderThickness="0">
+									<ListBox.ItemTemplate>
+										<DataTemplate x:DataType="models:FolderItem">
+											<CheckBox IsChecked="{Binding IsSelected}"
+                                                      Content="{Binding Name}"
+                                                      Foreground="LightGray"
+                                                      Margin="0,2"/>
+										</DataTemplate>
+									</ListBox.ItemTemplate>
+								</ListBox>
+
+								<Button Grid.Row="2" Content="2. 🖼️ Încarcă Pozele"
+                                        Command="{Binding PerformScanCommand}"
+                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                        Background="#0A84FF" Foreground="White" FontWeight="Bold" CornerRadius="5" Margin="0,10,0,0"
+                                        IsVisible="{Binding HasFolders}"/>
+							</Grid>
+						</Border>
+
+						<Border Grid.Column="1" Background="#1C1C1E" CornerRadius="10" Padding="10" BorderBrush="#3A3A3C" BorderThickness="1">
+							<ListBox ItemsSource="{Binding Photos}" Background="Transparent" BorderThickness="0">
+								<ListBox.ItemsPanel>
+									<ItemsPanelTemplate>
+										<WrapPanel Orientation="Horizontal" HorizontalAlignment="Left" />
+									</ItemsPanelTemplate>
+								</ListBox.ItemsPanel>
+
+								<ListBox.ItemTemplate>
+									<DataTemplate x:DataType="models:PhotoItem">
+
+										<Border Width="110" Height="140" Background="#2C2C2E" CornerRadius="10" Margin="5"
+                                                Classes.selected="{Binding IsSelected}">
+
+											<Border.Styles>
+												<Style Selector="Border">
+													<Setter Property="Opacity" Value="0.4"/>
+													<Setter Property="BorderThickness" Value="1"/>
+													<Setter Property="BorderBrush" Value="#3A3A3C"/>
+												</Style>
+
+												<Style Selector="Border.selected">
+													<Setter Property="Opacity" Value="1.0"/>
+													<Setter Property="BorderThickness" Value="2"/>
+													<Setter Property="BorderBrush" Value="#0A84FF"/>
+												</Style>
+											</Border.Styles>
+
+											<Grid RowDefinitions="Auto, *, Auto" Margin="5">
+
+												<CheckBox Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                          IsChecked="{Binding IsSelected}" Margin="0,0,-2,-2"
+                                                          ToolTip.Tip="Bifează pentru a include în Backup"/>
+
+												<TextBlock Grid.Row="0" Text="{Binding FileTypeIcon}"
+                                                           FontSize="36" HorizontalAlignment="Center" Margin="0,15,0,0"/>
+
+												<TextBlock Grid.Row="1" Text="{Binding Name}"
+                                                           Foreground="White" FontSize="12" TextWrapping="Wrap"
+                                                           TextTrimming="CharacterEllipsis" TextAlignment="Center"
+                                                           VerticalAlignment="Center" Margin="2,5,2,0"/>
+
+												<Border Grid.Row="2" Background="#1E1E1E" CornerRadius="5" Padding="2">
+													<TextBlock Text="{Binding Status}"
+                                                               Foreground="#32D74B" FontSize="10"
+                                                               HorizontalAlignment="Center" FontWeight="Bold"/>
+												</Border>
+
+											</Grid>
+										</Border>
+									</DataTemplate>
+								</ListBox.ItemTemplate>
+							</ListBox>
+						</Border>
+					</Grid>
+				</Border>
+			</Grid>
+
+			<GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="Transparent" Cursor="SizeWestEast"/>
+
+			<Grid Grid.Column="2" RowDefinitions="*, Auto" MinWidth="300">
+
+				<ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10">
+					<StackPanel>
+						<Border Classes="Card" IsVisible="{Binding HasSelectedPreview, Converter={StaticResource MyVisibleConverter}}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1">
+							<StackPanel Spacing="10">
+								<TextBlock Text="🔎 Inspector" FontSize="14" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+								<Separator Background="{StaticResource BorderBrush}" Height="1"/>
+								<Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto, Auto">
+									<Border Grid.RowSpan="3" CornerRadius="8" Background="#3a3f46" Width="60" Height="60" Margin="0,0,15,0">
+										<TextBlock Text="{Binding SelectedPreviewPhoto.FileTypeIcon}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+
+									<TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedPreviewPhoto.Name}" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+									<TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedPreviewPhoto.FormattedSize}" Foreground="#adb5bd"/>
+									<TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedPreviewPhoto.SourcePath}" Foreground="#6c757d" FontSize="10" TextTrimming="CharacterEllipsis">
+										<ToolTip.Tip>
+											<TextBlock Text="{Binding SelectedPreviewPhoto.SourcePath}"/>
+										</ToolTip.Tip>
+									</TextBlock>
+								</Grid>
+							</StackPanel>
+						</Border>
+
+						<Border Classes="Card">
+							<StackPanel Spacing="15">
+								<TextBlock Text="📈 Statistici Scanare" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+
+								<Grid ColumnDefinitions="*, 1, *" Margin="0,5">
+									<StackPanel HorizontalAlignment="Center">
+										<TextBlock Text="📸 Poze" Foreground="#adb5bd" FontSize="12"/>
+										<TextBlock Text="{Binding PhotoCount}" FontSize="22" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+									</StackPanel>
+									<Separator Grid.Column="1" Background="{StaticResource BorderBrush}" Width="1"/>
+									<StackPanel Grid.Column="2" HorizontalAlignment="Center">
+										<TextBlock Text="🎥 Video" Foreground="#adb5bd" FontSize="12"/>
+										<TextBlock Text="{Binding VideoCount}" FontSize="22" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+									</StackPanel>
+								</Grid>
+
+								<Border Background="rgba(25, 135, 84, 0.2)" CornerRadius="8" Padding="15">
+									<StackPanel Orientation="Horizontal" Spacing="15" VerticalAlignment="Center">
+										<TextBlock Text="✅" FontSize="24" VerticalAlignment="Center"/>
+										<StackPanel VerticalAlignment="Center">
+											<TextBlock Text="COPIATE CU SUCCES" FontSize="10" FontWeight="Bold" Foreground="#198754" Margin="0,0,0,2"/>
+											<TextBlock Text="{Binding SuccessfullyCopiedCount}" FontSize="24" FontWeight="Bold" Foreground="White" LineHeight="24"/>
+										</StackPanel>
+									</StackPanel>
+								</Border>
+							</StackPanel>
+						</Border>
+					</StackPanel>
+				</ScrollViewer>
+
+				<StackPanel Grid.Row="1" Spacing="10">
+
+					<Border Classes="Card" Margin="0" Padding="15">
+						<StackPanel Spacing="10">
+							<Grid>
+								<TextBlock Text="Progres:" Foreground="#adb5bd"/>
+								<TextBlock Text="{Binding BackupProgressPercentage, StringFormat='{}{0:0}%'}" HorizontalAlignment="Right" Foreground="White" FontWeight="Bold"/>
+							</Grid>
+							<ProgressBar Value="{Binding BackupProgressPercentage}" Maximum="100" Height="10" Foreground="{StaticResource PrimaryBrush}" Background="#3a3f46" CornerRadius="5"/>
+						</StackPanel>
+					</Border>
+
+					<Border Background="#ffc107" CornerRadius="8" Padding="10" IsVisible="{Binding IsBackupRunning, Converter={StaticResource MyVisibleConverter}}">
+						<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+							<TextBlock Text="⏳" FontSize="16" Foreground="Black"/>
+							<TextBlock Text="Backup în curs... Nu închide!" Foreground="Black" FontWeight="Bold"/>
+						</StackPanel>
+					</Border>
+
+					<Button Command="{Binding StartBackupCommand}" Classes="Primary" IsEnabled="{Binding IsNotBackupRunning}" HorizontalAlignment="Stretch" Height="60" TabIndex="6">
+						<StackPanel Orientation="Horizontal" Spacing="10">
+							<TextBlock Text="🚀" FontSize="24"/>
+							<StackPanel VerticalAlignment="Center">
+								<TextBlock Text="START BACKUP" FontSize="18" FontWeight="Bold"/>
+								<TextBlock Text="Copiază fișierele selectate" FontSize="10" Opacity="0.8"/>
+							</StackPanel>
+						</StackPanel>
+					</Button>
+				</StackPanel>
+
+			</Grid>
+		</Grid>
+	</Grid>
+</UserControl>
